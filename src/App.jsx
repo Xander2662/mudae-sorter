@@ -43,7 +43,7 @@ const SortableItem = ({ item, index, isSelectionMode, isSelected, isHighlighted,
 
       <div {...(!isSelectionMode ? { ...attributes, ...listeners } : {})} 
            className={`w-full flex items-center justify-center h-full px-1 ${!isSelectionMode ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer'}`}>
-        <span className="font-bold text-[#f2f3f5] text-sm leading-snug break-words line-clamp-3 pointer-events-none">
+        <span className="font-bold text-[#f2f3f5] text-sm leading-snug break-words line-clamp-3 pointer-events-none uppercase">
           {item.name}
         </span>
       </div>
@@ -70,7 +70,6 @@ export default function App() {
   const [lastIdx, setLastIdx] = useState(null);
   const [bulkConfirm, setBulkConfirm] = useState(false);
 
-  // Fix wonky dragging with activation distance
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 8 } }));
 
   useEffect(() => {
@@ -114,7 +113,7 @@ export default function App() {
     <div className="h-screen w-screen bg-[#1e1f22] text-[#dbdee1] flex flex-col overflow-hidden font-sans select-none">
       <header className="h-16 bg-[#2b2d31] border-b border-black/20 flex items-center justify-between px-6 shrink-0 shadow-md z-30">
         <div className="flex items-center gap-6">
-          <h1 className="text-xl font-black text-white italic tracking-tighter uppercase">mudaesorter</h1>
+          <h1 className="text-xl font-black text-white italic tracking-tighter uppercase">MUDAE<span className="text-[#5865f2]">SORTER</span></h1>
           <div className="flex items-center gap-2">
             <div className="relative w-64 group">
               <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-[#5865f2]" size={14} />
@@ -137,7 +136,10 @@ export default function App() {
               <CheckSquare size={14} /> Bulk Mode
             </button>
           )}
-          <button onClick={() => {setRawInput(''); setItems([]);}} className="bg-red-500/10 text-red-400 hover:bg-red-500/20 px-4 py-2 rounded-lg text-xs font-black italic uppercase border border-red-500/20"><Trash2 size={14} /> Wipe</button>
+          {/* Widened Wipe Button */}
+          <button onClick={() => {setRawInput(''); setItems([]);}} className="bg-red-500/10 text-red-400 hover:bg-red-500/20 px-8 py-2 rounded-lg text-xs font-black italic uppercase border border-red-500/20 flex items-center justify-center gap-3 transition-all shrink-0">
+            <Trash2 size={14} /> Wipe
+          </button>
         </div>
       </header>
 
@@ -171,14 +173,14 @@ export default function App() {
 
         <section className="flex-1 p-6 overflow-hidden flex flex-col relative">
           {bulkConfirm && (
-            <div className="absolute inset-0 bg-[#1e1f22]/90 backdrop-blur-sm flex items-center justify-center z-50">
+            <div className="absolute inset-0 bg-[#1e1f22]/90 backdrop-blur-sm flex items-center justify-center z-50 animate-in fade-in duration-200">
               <div className="bg-[#2b2d31] p-8 rounded-2xl border border-red-500/30 shadow-2xl flex flex-col items-center max-w-xs text-center">
                 <AlertTriangle size={40} className="text-red-500 mb-4" />
-                <h2 className="text-lg font-black text-white uppercase mb-2">Mass Divorce</h2>
-                <p className="text-gray-400 text-[10px] font-bold mb-6">Process {selected.length} characters?</p>
+                <h2 className="text-lg font-black text-white uppercase mb-2 leading-tight">Mass Divorce</h2>
+                <p className="text-gray-400 text-[10px] font-bold mb-6 italic uppercase tracking-widest">Process {selected.length} characters?</p>
                 <div className="flex gap-2 w-full">
-                  <button onClick={() => { setItems(p => p.map(i => selected.includes(i.name) ? {...i, isDivorced: true} : i)); setSelected([]); setSelectionMode(false); setBulkConfirm(false); }} className="flex-1 bg-red-600 py-2.5 rounded-lg font-black text-white uppercase text-[10px]">Confirm</button>
-                  <button onClick={() => setBulkConfirm(false)} className="flex-1 bg-[#4e5058] py-2.5 rounded-lg font-black text-white uppercase text-[10px]">Back</button>
+                  <button onClick={() => { setItems(p => p.map(i => selected.includes(i.name) ? {...i, isDivorced: true} : i)); setSelected([]); setSelectionMode(false); setBulkConfirm(false); }} className="flex-1 bg-red-600 py-2.5 rounded-lg font-black text-white uppercase text-[10px] hover:bg-red-700 transition-colors">Confirm</button>
+                  <button onClick={() => setBulkConfirm(false)} className="flex-1 bg-[#4e5058] py-2.5 rounded-lg font-black text-white uppercase text-[10px] hover:bg-[#6d6f78] transition-colors">Back</button>
                 </div>
               </div>
             </div>
@@ -204,7 +206,9 @@ export default function App() {
 
       <style dangerouslySetInnerHTML={{ __html: `
         .custom-scroll::-webkit-scrollbar { width: 4px; }
+        .custom-scroll::-webkit-scrollbar-track { background: transparent; }
         .custom-scroll::-webkit-scrollbar-thumb { background: #1e1f22; border-radius: 20px; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
       `}} />
     </div>
   );
