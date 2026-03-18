@@ -4,10 +4,11 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   build: {
-    cssMinify: 'lightningcss' // Explicitly tell Vite 8 to use LightningCSS
+    cssMinify: 'lightningcss'
   },
   plugins: [
     react(),
     tailwindcss(),
   ],
+  base: '/mudae-sorter/',
 })
