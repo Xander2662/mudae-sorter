@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { DndContext, closestCenter, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { arrayMove, SortableContext, rectSortingStrategy, useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { Copy, Trash2, Search, X, RotateCcw, AlertTriangle, CheckSquare, Square, SearchIcon, ArrowDown } from 'lucide-react';
+import { Copy, Trash2, Search, X, RotateCcw, AlertTriangle, CheckSquare, Square, SearchIcon, ArrowDown, Github } from 'lucide-react';
 
 const SortableItem = ({ item, index, isSelectionMode, isSelected, isHighlighted, toggleSelect, onDivorce, onUndoDivorce }) => {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ 
@@ -110,7 +110,7 @@ export default function App() {
   const divCommands = useMemo(() => generateCommands(items.filter(i => i.isDivorced), "$divorce"), [items]);
 
   return (
-    <div className="h-screen w-screen bg-[#1e1f22] text-[#dbdee1] flex flex-col overflow-hidden font-sans select-none">
+    <div className="h-screen w-screen bg-[#1e1f22] text-[#dbdee1] flex flex-col overflow-hidden font-sans select-none relative">
       <header className="h-16 bg-[#2b2d31] border-b border-black/20 flex items-center justify-between px-6 shrink-0 shadow-md z-30">
         <div className="flex items-center gap-6">
           <h1 className="text-xl font-black text-white italic tracking-tighter uppercase">MUDAE<span className="text-[#5865f2]">SORTER</span></h1>
@@ -136,7 +136,6 @@ export default function App() {
               <CheckSquare size={14} /> Bulk Mode
             </button>
           )}
-          {/* Widened Wipe Button */}
           <button onClick={() => {setRawInput(''); setItems([]);}} className="bg-red-500/10 text-red-400 hover:bg-red-500/20 px-8 py-2 rounded-lg text-xs font-black italic uppercase border border-red-500/20 flex items-center justify-center gap-3 transition-all shrink-0">
             <Trash2 size={14} /> Wipe
           </button>
@@ -151,7 +150,7 @@ export default function App() {
           </div>
           <div className="flex flex-col flex-1 min-h-0 text-[9px] font-mono">
             <label className="text-[10px] font-black mb-2 uppercase text-[#23a559] tracking-[0.2em] italic px-1">Sorting ($sm)</label>
-            <div className="flex-1 bg-[#1e1f22] p-2 rounded-xl overflow-y-auto border border-[#23a559]/10 custom-scroll space-y-1.5 mb-3">
+            <div className="flex-1 bg-[#1e1f22] p-2 rounded-xl overflow-y-auto border border-[#23a559]/10 custom-scroll space-y-1.5 mb-3 text-[8px]">
               {smCommands.map((cmd, i) => (
                 <div key={i} className="p-2 bg-[#23a559]/5 rounded-lg relative group border border-[#23a559]/20">
                   <p className="text-[#23a559] break-all leading-tight">{cmd}</p>
@@ -160,7 +159,7 @@ export default function App() {
               ))}
             </div>
             <label className="text-[10px] font-black mb-2 uppercase text-red-500 tracking-[0.2em] italic px-1">Divorce ($divorce)</label>
-            <div className="h-1/4 bg-[#1e1f22] p-2 rounded-xl overflow-y-auto border border-red-500/10 custom-scroll space-y-1.5">
+            <div className="h-1/4 bg-[#1e1f22] p-2 rounded-xl overflow-y-auto border border-red-500/10 custom-scroll space-y-1.5 text-[8px]">
               {divCommands.map((cmd, i) => (
                 <div key={i} className="p-2 bg-red-500/5 rounded-lg relative group border border-red-500/20">
                   <p className="text-red-400 break-all leading-tight">{cmd}</p>
@@ -203,6 +202,14 @@ export default function App() {
           </div>
         </section>
       </main>
+
+      {/* Footer */}
+      <footer className="absolute bottom-4 right-6 flex items-center gap-3 text-[10px] font-bold text-gray-500 uppercase tracking-[0.2em] pointer-events-none z-40">
+        <span className="opacity-50">2026 Ondřej Wrubel</span>
+        <a href="https://github.com/Xander2662" target="_blank" rel="noreferrer" className="pointer-events-auto hover:text-[#5865f2] transition-colors">
+          <Github size={16} />
+        </a>
+      </footer>
 
       <style dangerouslySetInnerHTML={{ __html: `
         .custom-scroll::-webkit-scrollbar { width: 4px; }
